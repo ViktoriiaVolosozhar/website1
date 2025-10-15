@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Елементи Веб-Інтерфейсу</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(to right, #fff3e0, #fff8e1);
+            margin: 0;
+            padding: 40px;
+            color: #4e342e;
+        }
+        h1 {
+            text-align: center;
+            color: #e65100;
+            border-bottom: 3px solid #fb8c00;
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+        }
+        .ui-element {
+            background-color: #fff8f0;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(255,152,0,0.25);
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        .ui-element:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(255,152,0,0.35);
+        }
+        .ui-element h2 {
+            color: #ef6c00;
+            margin-top: 0;
+        }
+        .example-area {
+            background-color: #fff3e0;
+            border: 1px solid #ffe0b2;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        input[type="text"], input[type="email"], select {
+            padding: 8px;
+            border: 1px solid #ffb74d;
+            border-radius: 5px;
+            width: 220px;
+            background-color: #fffaf3;
+        }
+        button {
+            background-color: #fb8c00;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #e65100;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ffcc80;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #ffe0b2;
+        }
+        .tooltip {
+            position: relative;
+            cursor: help;
+            color: #ef6c00;
+            font-weight: 500;
+        }
+        .tooltip::after {
+            content: attr(data-tip);
+            position: absolute;
+            background-color: #ef6c00;
+            color: white;
+            padding: 5px 8px;
+            border-radius: 4px;
+            top: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .tooltip:hover::after {
+            opacity: 1;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .tab-content {
+            border: 1px solid #ffb74d;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #fffaf3;
+        }
+        .active-tab {
+            background-color: #e65100;
+            color: white;
+        }
+        a {
+            color: #ef6c00;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+            color: #bf360c;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Основні Елементи Веб-Інтерфейсу</h1>
+
+    <div class="ui-element">
+        <h2>1. Radiobutton (Перемикач)</h2>
+        <p>Використовується, коли потрібно вибрати лише один варіант із кількох можливих.</p>
+        <div class="example-area">
+            <p>Оберіть соціальну мережу:</p>
+            <label><input type="radio" name="drink" checked> Instagram</label><br>
+            <label><input type="radio" name="drink"> Telegram</label><br>
+            <label><input type="radio" name="drink"> Viber</label>
+        </div>
+    </div>
+
+    <div class="ui-element">
+        <h2>2. Checkbox (Прапорець)</h2>
+        <p>Дозволяє вибрати один або кілька варіантів.</p>
+        <div class="example-area">
+            <p>Оберіть соціальну мережу, якою ви користуєтесь:</p>
+            <label><input type="checkbox" checked> Instagram</label><br>
+            <label><input type="checkbox"> Telegram</label><br>
+            <label><input type="checkbox"> Viber</label>
+        </div>
+    </div>
+
+    <div class="ui-element">
+        <h2>3. Text Input (Текстове поле)</h2>
+        <p>Використовується для введення коротких текстових даних.</p>
+        <div class="example-area">
+            <label>Ваше ім’я: </label>
+            <input type="text" placeholder="Введіть ім’я">
+        </div>
+    </div>
+
+    <div class="ui-element">
+        <h2>4. Tabs (Вкладки)</h2>
+        <p>Організовують контент у кілька частин, перемикаючись між ними.</p>
+        <div class="example-area">
+            <div class="tabs">
+                <button class="active-tab" onclick="showTab(1)">Інфо</button>
+                <button onclick="showTab(2)">Контакти</button>
+            </div>
+            <div id="tab1" class="tab-content">Вкладка з інформацією.</div>
+            <div id="tab2" class="tab-content" style="display:none;">Телефон: +380668063627</div>
+        </div>
+    </div>
+
+    <div class="ui-element">
+        <h2>5. Button (Кнопка)</h2>
+        <p>Використовується для запуску дій.</p>
+        <div class="example-area">
+            <button onclick="alert('Дія виконана!')">Натиснути</button>
+        </div>
+    </div>
+
+    <div class="ui-element">
+        <h2>6. Text Label (Текстовий напис)</h2>
+        <p>Описує або ідентифікує елемент керування.</p>
+        <div class="example-area">
+            <label for="email">Електронна пошта:</label>
+            <input id="email" type="email" placeholder="you@gmail.com">
+        </div>
+    </div>
+
+    <div class="ui-element">
+        <h2>7. Link (Посилання)</h2>
+        <p>Переходить на іншу сторінку або розділ.</p>
+        <div class="example-area">
+            <a href="https://www.google.com" target="_blank">Перейти на Google</a>
+        </div>
+    </div>
+
+    <div class="ui-element">
+        <h2>8. Tooltip (Підказка)</h2>
+        <p>Показує коротку інформацію при наведенні.</p>
+        <div class="example-area">
+            <span class="tooltip" data-tip="Приклад підказки">Наведіть курсор сюди </span>
+        </div>
+    </div>
+
+    <div class="ui-element">
+        <h2>9. Dropdown List (Випадний список)</h2>
+        <p>Дає змогу обрати один варіант зі списку.</p>
+        <div class="example-area">
+            <label>Оберіть соціальну мережу:</label>
+            <select>
+                <option>Instagram</option>
+                <option>Telegram</option>
+                <option>Viber</option>
+                <option>WhatsApp</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="ui-element">
+        <h2>10. Data Grid (Таблиця даних)</h2>
+        <p>Відображає структуровані дані у вигляді таблиці.</p>
+        <div class="example-area">
+            <table>
+                <thead>
+                    <tr><th>Ім’я</th><th>Вік</th><th>Місто</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Вікторія</td><td>20</td><td>Ірпінь</td></tr>
+                    <tr><td>Богдана</td><td>20</td><td>Київ</td></tr>
+                    <tr><td>Єлизавета</td><td>24</td><td>Львів</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function showTab(num) {
+            document.getElementById('tab1').style.display = (num === 1) ? 'block' : 'none';
+            document.getElementById('tab2').style.display = (num === 2) ? 'block' : 'none';
+            const buttons = document.querySelectorAll('.tabs button');
+            buttons.forEach((b, i) => b.classList.toggle('active-tab', i + 1 === num));
+        }
+    </script>
+
+</body>
+</html>
